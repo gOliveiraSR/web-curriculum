@@ -93,4 +93,4 @@ Caso queira hospedar uma versão demonstrativa (ou uma cópia com os dados que v
 
 ## Licença
 
-Distribuído sob a licença MIT. Sinta-se livre para usar, adaptar e redistribuir como modelo.
+Distribuído sob a licença GPL-3.0. Sinta-se livre para usar, adaptar e redistribuir como modelo.
