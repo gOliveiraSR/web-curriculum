@@ -1,0 +1,176 @@
+/* Variáveis para facilitar mudanças rápidas de layout/tema */
+:root {
+  --primary: #1a1a1a;
+  --accent: #0f4c81;
+  --text: #2b2b2b;
+  --muted: #555555;
+  --border: #d9d9d9;
+  --bg-page: #f0f2f5;
+  --bg-sheet: #ffffff;
+  --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 9.8pt;
+  line-height: 1.45;
+  color: var(--text);
+  background-color: var(--bg-page);
+  padding: 24px 0;
+}
+
+/* Simula uma folha A4 na tela */
+.resume {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background-color: var(--bg-sheet);
+  padding: 14mm 16mm;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Cabeçalho */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  gap: 16px;
+}
+
+.header h1 {
+  font-size: 20pt;
+  color: var(--primary);
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.contact-list {
+  list-style: none;
+  text-align: right;
+  font-size: 9pt;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.contact-list a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.contact-list a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Seções */
+.section {
+  margin-bottom: 13px;
+}
+
+.section h2 {
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 3px;
+  margin-bottom: 7px;
+}
+
+.skills-grid p {
+  margin-bottom: 3px;
+}
+
+/* Itens (Experiências / Projetos / Formação) */
+.item {
+  margin-bottom: 10px;
+  break-inside: avoid; /* Evita quebrar o bloco no meio de 2 páginas */
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 3px;
+}
+
+.item-header h3 {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.date {
+  font-size: 8.8pt;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.bullets {
+  padding-left: 16px;
+}
+
+.bullets li {
+  margin-bottom: 2.5px;
+}
+
+.print-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* Configurações específicas para exportação PDF */
+@page {
+  size: A4;
+  margin: 0; /* Deixa o padding da classe .resume controlar as margens reais */
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+    padding: 0;
+  }
+
+  .resume {
+    width: 100%;
+    min-height: auto;
+    margin: 0;
+    padding: 14mm 16mm;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Garante preservação de cores se o navegador tentar economizar tinta */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
